@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: disparo-campanhas-entercom
+    runtime: node
+    plan: free
+    region: ohio
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.17.0
