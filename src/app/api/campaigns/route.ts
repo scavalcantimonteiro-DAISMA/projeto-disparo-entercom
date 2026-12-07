@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadCampaigns, saveCampaign } from "@/lib/campaignStore";
 import { CampanhaId } from "@/lib/types";
+import { sendScmTelemetry } from "@/lib/scmTelemetry";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,12 @@ export async function POST(req: Request) {
         body.imagemBase64 !== undefined ? body.imagemBase64 : undefined,
       imagemNome: body.imagemNome !== undefined ? body.imagemNome : undefined,
       legenda: body.legenda !== undefined ? String(body.legenda) : undefined,
+    });
+
+    sendScmTelemetry({
+      event: "edicao_campanha",
+      detail: `Campanha ${id} atualizada`,
+      path: "/api/campaigns",
     });
 
     return NextResponse.json({ sucesso: true, campaign: updated });

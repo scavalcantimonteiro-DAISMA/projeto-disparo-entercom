@@ -8,6 +8,7 @@ import {
   retomarDisparo,
 } from "@/lib/whatsappCampaignService";
 import { CampanhaId } from "@/lib/types";
+import { sendScmTelemetry } from "@/lib/scmTelemetry";
 
 export const dynamic = "force-dynamic";
 
@@ -31,18 +32,26 @@ export async function POST(req: Request) {
 
     if (action === "pause") {
       const job = pausarDisparo();
+      sendScmTelemetry({ event: "disparo_pausado", path: "/api/disparo" });
       return NextResponse.json({ sucesso: true, job });
     }
     if (action === "resume") {
       const job = retomarDisparo();
+      sendScmTelemetry({ event: "disparo_retomado", path: "/api/disparo" });
       return NextResponse.json({ sucesso: true, job });
     }
     if (action === "cancel") {
       const job = cancelarDisparo();
+      sendScmTelemetry({ event: "disparo_cancelado", path: "/api/disparo" });
       return NextResponse.json({ sucesso: true, job });
     }
 
     // action === "start"
+    sendScmTelemetry({
+      event: "disparo_iniciado",
+      detail: `Campanha ${String(body?.campanhaId || body?.id || "")}`,
+      path: "/api/disparo",
+    });
     const campanhaId = body?.campanhaId as CampanhaId;
     const campaigns = loadCampaigns();
     const camp = campaigns[campanhaId];

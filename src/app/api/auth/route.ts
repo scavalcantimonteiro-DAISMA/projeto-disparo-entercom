@@ -3,6 +3,7 @@ import {
   createSessionToken,
   SESSION_COOKIE_NAME,
 } from "@/lib/authSession";
+import { sendScmTelemetry } from "@/lib/scmTelemetry";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export async function POST(req: Request) {
     }
 
     const token = await createSessionToken(VALID_USER);
+    sendScmTelemetry({ event: "login", user: VALID_USER, path: "/api/auth" });
     const res = NextResponse.json({ sucesso: true, user: VALID_USER });
     res.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
