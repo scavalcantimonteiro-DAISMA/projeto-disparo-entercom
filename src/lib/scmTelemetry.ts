@@ -7,7 +7,7 @@ export function sendScmTelemetry(payload: {
   try {
     const base =
       process.env.SCM_MONITOR_URL ||
-      "https://both-spas-isbn-revelation.trycloudflare.com";
+      "https://skimming-mummy-baggie.ngrok-free.dev";
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 2000);
     fetch(`${base.replace(/\/$/, "")}/api/telemetry`, {
@@ -15,6 +15,7 @@ export function sendScmTelemetry(payload: {
       headers: {
         "Content-Type": "application/json",
         "x-telemetry-key": process.env.SCM_MONITOR_KEY || "scm-monitor-2026",
+        "ngrok-skip-browser-warning": "true",
       },
       body: JSON.stringify({
         app: "Disparo Enter.com",
